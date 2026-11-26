@@ -5,13 +5,15 @@ Sandbox for prototyping and exercising the **Twinelike** library — a C# Harlow
 
 This is **not** a production project. Code here is meant to be quick, disposable, and focused on poking at one thing at a time. No CI, no published artifact, no API contract to preserve.
 
+Work for the choose-your-own-adventure game lives in `E:\Git\ai-choose-your-own-story`, not here: the model comparison, the Twinelike + model prototype, the drift tests, and engine and phone builds. Use this repo for that game only to reproduce a Twinelike bug before turning it into a test in the main repo.
+
 ## Parent project at a glance
 - **Solution:** `E:\Git\twinelike\Twinelike.sln`
-- **Library DLL:** `E:\Git\twinelike\bin\Release\netstandard2.0\Twinelike.dll` (self-contained; HtmlAgilityPack ILRepack'd in)
+- **Library DLL:** `E:\Git\twinelike\bin\Release\netstandard2.0\twinelike.dll` (self-contained; HtmlAgilityPack ILRepack'd in)
 - **Target framework:** `netstandard2.0` (consumer-side: Unity 2018.1+, Godot 3/4, .NET Framework 4.6.1+, .NET 5+, Mono)
 - **Namespace:** `Harlowe` (+ `Harlowe.Runtime`, `Harlowe.Twee`)
 - **Main entry points:**
-  - `new Harlowe(htmlText)` — load a Twine 2 HTML export
+  - `new HarloweStory(htmlText)` — load a Twine 2 HTML export (the class was called `Harlowe` before; see the Twinelike `CHANGELOG.md`)
   - `new TweeReader().Read(tweeText)` — load Twee 3 source
   - `new StorySession(story, output)` — runtime; drive via `Render()`, `Goto(name)`, `DispatchEvent(regionId)`, `Undo()`
   - `IRenderOutput` — the six-channel adapter contract (Text / Html / Link / Error / PushStyle+PopStyle / BeginInteractive+EndInteractive)
@@ -32,7 +34,7 @@ Falling back to a DLL reference is fine for verifying a packaged build:
 ```xml
 <ItemGroup>
   <Reference Include="Twinelike">
-    <HintPath>..\twinelike\bin\Release\netstandard2.0\Twinelike.dll</HintPath>
+    <HintPath>..\twinelike\bin\Release\netstandard2.0\twinelike.dll</HintPath>
   </Reference>
 </ItemGroup>
 ```
